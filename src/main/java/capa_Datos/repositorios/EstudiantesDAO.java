@@ -13,7 +13,7 @@ public class EstudiantesDAO {
     // =========================================================================
 
     public boolean insertar(Estudiantes estudiantes) {
-        String sql = "INSERT INTO Estudiantes (id_usuario,codigo_estudiantil, semestre, promedio_general) VALUES (?, ?, ?,?)";
+        String sql = "INSERT INTO estudiantes (id_usuario,codigo_estudiantil, semestre, promedio_general) VALUES (?, ?, ?,?)";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
 
@@ -30,7 +30,7 @@ public class EstudiantesDAO {
     }
 
     public Estudiantes obtenerPorId(int id) {
-        String sql = "SELECT * FROM Estudiantes WHERE id_estudiante  = ?";
+        String sql = "SELECT * FROM estudiantes WHERE id_estudiante  = ?";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
 
@@ -54,7 +54,7 @@ public class EstudiantesDAO {
 
     public List<Estudiantes> listar() {
         List<Estudiantes> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Estudiantes";
+        String sql = "SELECT * FROM estudiantes";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -75,7 +75,7 @@ public class EstudiantesDAO {
     }
 
     public boolean actualizar(Estudiantes estudiantes) {
-        String sql = "UPDATE Estudiantes SET  id_usuario = ?, codigo_estudiantil=?,semestre=?,promedio_general=? WHERE id_estudiante  = ?";
+        String sql = "UPDATE estudiantes SET  id_usuario = ?, codigo_estudiantil=?,semestre=?,promedio_general=? WHERE id_estudiante  = ?";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
 
@@ -93,7 +93,7 @@ public class EstudiantesDAO {
     }
 
     public boolean eliminar(int id) {
-        String sql = "DELETE FROM Estudiantes WHERE id_estudiante = ?";
+        String sql = "DELETE FROM estudiantes WHERE id_estudiante = ?";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
 

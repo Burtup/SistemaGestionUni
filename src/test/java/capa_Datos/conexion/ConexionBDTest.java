@@ -19,7 +19,7 @@ public class ConexionBDTest {
 
         try {
             assertFalse(conexion.isClosed(), "La conexión debería estar abierta y activa.");
-            System.out.println("✅ PRUEBA SUPERADA: Java se conectó exitosamente a MySQL en la unidad D.");
+            System.out.println("✅ PRUEBA SUPERADA: Java se conectó exitosamente a MySQL");
         } catch (SQLException e) {
             fail("Ocurrió un error al validar el estado de la conexión: " + e.getMessage());
         } finally {

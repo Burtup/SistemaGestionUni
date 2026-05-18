@@ -14,7 +14,7 @@ public class RolesDAO {
     // =========================================================================
     
     public boolean insertar(Roles roles) {
-        String sql = "INSERT INTO Roles (nombre_rol) VALUES (?)";
+        String sql = "INSERT INTO roles (nombre_rol) VALUES (?)";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
     
@@ -28,7 +28,7 @@ public class RolesDAO {
     }
     
     public Roles obtenerPorId(int id) {
-        String sql = "SELECT * FROM Roles WHERE id_rol = ?";
+        String sql = "SELECT * FROM roles WHERE id_rol = ?";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
     
@@ -49,7 +49,7 @@ public class RolesDAO {
     
     public List<Roles> listar() {
         List<Roles> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Roles";
+        String sql = "SELECT * FROM roles";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -67,7 +67,7 @@ public class RolesDAO {
     }
     
     public boolean actualizar(Roles roles) {
-        String sql = "UPDATE Roles SET nombre_rol = ? WHERE id_rol = ?";
+        String sql = "UPDATE roles SET nombre_rol = ? WHERE id_rol = ?";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
     
@@ -82,7 +82,7 @@ public class RolesDAO {
     }
     
     public boolean eliminar(int id) {
-        String sql = "DELETE FROM Roles WHERE id_rol = ?";
+        String sql = "DELETE FROM roles WHERE id_rol = ?";
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
     
