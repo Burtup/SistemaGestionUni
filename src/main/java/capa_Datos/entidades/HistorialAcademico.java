@@ -1,15 +1,13 @@
 package capa_Datos.entidades;
 
-
 public class HistorialAcademico {
 
   private int idHistorial;
   private int idEstudiante;
   private int idMateria;
-  private double notaFinal;
+  private Double notaFinal;
   private String periodo;
   private String estado;
-
 
   public int getIdHistorial() {
     return idHistorial;
@@ -19,7 +17,6 @@ public class HistorialAcademico {
     this.idHistorial = idHistorial;
   }
 
-
   public int getIdEstudiante() {
     return idEstudiante;
   }
@@ -27,7 +24,6 @@ public class HistorialAcademico {
   public void setIdEstudiante(int idEstudiante) {
     this.idEstudiante = idEstudiante;
   }
-
 
   public int getIdMateria() {
     return idMateria;
@@ -37,15 +33,13 @@ public class HistorialAcademico {
     this.idMateria = idMateria;
   }
 
-
-  public double getNotaFinal() {
+  public Double getNotaFinal() {
     return notaFinal;
   }
 
-  public void setNotaFinal(double notaFinal) {
+  public void setNotaFinal(Double notaFinal) {
     this.notaFinal = notaFinal;
   }
-
 
   public String getPeriodo() {
     return periodo;
@@ -55,7 +49,6 @@ public class HistorialAcademico {
     this.periodo = periodo;
   }
 
-
   public String getEstado() {
     return estado;
   }
@@ -63,5 +56,4 @@ public class HistorialAcademico {
   public void setEstado(String estado) {
     this.estado = estado;
   }
-
 }
