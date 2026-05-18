@@ -19,7 +19,6 @@
                 ps.setInt(1, historialAcademico.getIdEstudiante());
                 ps.setInt(2, historialAcademico.getIdMateria());
 
-                // ✨ Control de nulos al insertar
                 if (historialAcademico.getNotaFinal() == null) {
                     ps.setNull(3, Types.DECIMAL);
                 } else {
@@ -49,7 +48,6 @@
                         obj.setIdMateria(rs.getInt("id_materia"));
                         obj.setIdEstudiante(rs.getInt("id_estudiante"));
 
-                        // ✨ Corregido rs.getInt por rs.getDouble y control de nulos
                         double nf = rs.getDouble("nota_final");
                         obj.setNotaFinal(rs.wasNull() ? null : nf);
 
@@ -77,7 +75,7 @@
                     obj.setIdMateria(rs.getInt("id_materia"));
                     obj.setIdEstudiante(rs.getInt("id_estudiante"));
 
-                    // ✨ Corregido rs.getInt por rs.getDouble y control de nulos
+
                     double nf = rs.getDouble("nota_final");
                     obj.setNotaFinal(rs.wasNull() ? null : nf);
 
@@ -100,7 +98,6 @@
                 ps.setInt(1, historialAcademico.getIdEstudiante());
                 ps.setInt(2, historialAcademico.getIdMateria());
 
-                // ✨ Control de nulos al actualizar
                 if (historialAcademico.getNotaFinal() == null) {
                     ps.setNull(3, Types.DECIMAL);
                 } else {
