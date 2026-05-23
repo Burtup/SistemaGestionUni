@@ -149,6 +149,21 @@ public class AdministradorService {
     public boolean desvincularProfesor(int idProfesor) {
         return profesoresDAO.eliminar(idProfesor);
     }
+    public boolean registrarYVincularProfesor(Usuarios usuario, Profesores profesor, List<Integer> idRoles) {
+        // 1. Insertar el usuario base y sus roles usando las reglas existentes
+        boolean usuarioCreado = registrarNuevoUsuario(usuario, idRoles);
+        if (!usuarioCreado) return false;
+
+        // 2. Recuperar el usuario recién creado por su correo único
+        Usuarios usuarioRegistrado = usuariosDAO.buscarPorCorreo(usuario.getCorreo());
+        if (usuarioRegistrado == null) return false;
+
+        // 3. Inyectar el ID generado al objeto profesor y guardarlo en la tabla profesores
+        profesor.setIdUsuario(usuarioRegistrado.getIdUsuario());
+        return profesoresDAO.insertar(profesor);
+    }
+
+
     // </editor-fold>
 
     // =========================================================================
