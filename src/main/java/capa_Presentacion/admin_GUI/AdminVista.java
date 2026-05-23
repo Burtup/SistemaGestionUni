@@ -6,7 +6,7 @@ import java.awt.event.ActionEvent;
 
 public class AdminVista extends JFrame {
 
-    // El CardLayout nos permitirá cambiar entre paneles modulares
+    // El CardLayout permite cambiar entre paneles modulares
     private CardLayout gestorTarjetas;
     private JPanel panelContenidoCentral;
 
@@ -39,7 +39,7 @@ public class AdminVista extends JFrame {
         panelSidebar.setPreferredSize(new Dimension(220, 0));
         panelSidebar.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
 
-        // Botones del menú basados en el mockup y tu base de datos
+        // Botones del menú
         String[] opcionesMenu = {
                 "Gestión de Usuarios",
                 "Gestión de Estudiantes",
@@ -53,19 +53,25 @@ public class AdminVista extends JFrame {
         gestorTarjetas = new CardLayout();
         panelContenidoCentral = new JPanel(gestorTarjetas);
 
-        // Instanciar los módulos TODO: CREAR INCLUIR LOS DEMAS MODULOS
+        // Instanciamos módulos ---
+        PanelUsuarios moduloUsuarios = new PanelUsuarios();
         PanelEstudiantes moduloEstudiantes = new PanelEstudiantes();
-        JPanel moduloVacio = new JPanel(); // Panel de relleno para los botones sin programar aún
+        PanelDocentes moduloDocentes = new PanelDocentes();
+        PanelMaterias moduloMaterias = new PanelMaterias();
+
+        // Panel de relleno para los 2 botones sin programar TODO
+        JPanel moduloVacio = new JPanel();
         moduloVacio.setBackground(Color.WHITE);
         moduloVacio.add(new JLabel("Módulo en construcción..."));
 
-        // Añadimos las cartas al mazo con un identificador de texto
-        panelContenidoCentral.add(moduloVacio, "Gestión de Usuarios");
-        panelContenidoCentral.add(moduloEstudiantes, "Gestión de Estudiantes"); // Carta principal
-        panelContenidoCentral.add(new JPanel(), "Gestión de Docentes");
-        panelContenidoCentral.add(new JPanel(), "Materias y Cursos");
-        panelContenidoCentral.add(new JPanel(), "Reportes Globales");
-        panelContenidoCentral.add(new JPanel(), "Configuración");
+        // Añadimos las cartas al mazo con un identificador de texto como el del menú (manual=?)
+        panelContenidoCentral.add(moduloUsuarios, "Gestión de Usuarios");
+        panelContenidoCentral.add(moduloEstudiantes, "Gestión de Estudiantes");
+        panelContenidoCentral.add(moduloDocentes, "Gestión de Docentes");
+        panelContenidoCentral.add(moduloMaterias, "Materias y Cursos");
+        panelContenidoCentral.add(moduloVacio, "Reportes Globales");  //NI
+        panelContenidoCentral.add(moduloVacio, "Configuración");     //NI
+        // ----------------------------------------------------------------------------
 
         // Generar los botones del menú y programar su acción
         for (String tituloBoton : opcionesMenu) {
@@ -77,7 +83,7 @@ public class AdminVista extends JFrame {
             btnMenu.setFocusPainted(false);
             btnMenu.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
-            // Acción clave: Cuando se presione, el CardLayout muestra el panel correspondiente
+            // Cuando se presione, el CardLayout muestra el panel correspondiente
             btnMenu.addActionListener((ActionEvent e) -> {
                 gestorTarjetas.show(panelContenidoCentral, tituloBoton);
             });
@@ -91,7 +97,7 @@ public class AdminVista extends JFrame {
         add(panelSidebar, BorderLayout.WEST);
         add(panelContenidoCentral, BorderLayout.CENTER);
 
-        // Mostrar "Gestión de Estudiantes" por defecto al arrancar
+        // Mostrar itulo por defecto al arrancar
         gestorTarjetas.show(panelContenidoCentral, "Gestión de Estudiantes");
     }
 

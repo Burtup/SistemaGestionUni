@@ -23,7 +23,7 @@ public class ConexionBD {
                 // Registra de forma explícita el driver descargado por Maven
                 Class.forName("com.mysql.cj.jdbc.Driver");
                 conexion = DriverManager.getConnection(URL, USER, PASSWORD);
-                System.out.println("Conexión exitosa con MySQL.");
+                //System.out.println("Conexión exitosa con MySQL.");
             }
         } catch (ClassNotFoundException e) {
             System.err.println("❌ Error: No se encontró el driver de MySQL en el proyecto. Verifique el pom.xml.");

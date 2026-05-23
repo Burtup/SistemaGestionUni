@@ -180,6 +180,20 @@ public class AdministradorService {
     public boolean darDeBajaEstudiante(int idEstudiante) {
         return estudiantesDAO.eliminar(idEstudiante);
     }
+
+    public boolean registrarYVincularEstudiante(Usuarios usuario, Estudiantes estudiante, List<Integer> idRoles) {
+        // 1. INgresa el usuario base y sus roles
+        boolean usuarioCreado = registrarNuevoUsuario(usuario, idRoles);
+        if (!usuarioCreado) return false;
+
+        // 2. Recupera el usuario recién creado
+        Usuarios usuarioRegistrado = usuariosDAO.buscarPorCorreo(usuario.getCorreo());
+        if (usuarioRegistrado == null) return false;
+
+        // 3. Le inyecta el ID generado al estudiante y lo vincula
+        estudiante.setIdUsuario(usuarioRegistrado.getIdUsuario());
+        return estudiantesDAO.insertar(estudiante);
+    }
     // </editor-fold>
 
     // =========================================================================
