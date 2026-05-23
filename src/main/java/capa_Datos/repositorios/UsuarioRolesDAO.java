@@ -80,4 +80,25 @@ public class UsuarioRolesDAO {
             return false;
         }
     }
+
+    public List<Integer> obtenerRolesPorUsuario(int idUsuario) {
+        List<Integer> roles = new ArrayList<>();
+        String sql = "SELECT id_rol FROM usuario_roles WHERE id_usuario = ?";
+
+        try (Connection cn = ConexionBD.getConexion();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            ps.setInt(1, idUsuario);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    roles.add(rs.getInt("id_rol"));
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error en " + getClass().getSimpleName() + ".obtenerRolesPorUsuario: " + e.getMessage());
+        }
+        return roles;
+    }
+
 }
