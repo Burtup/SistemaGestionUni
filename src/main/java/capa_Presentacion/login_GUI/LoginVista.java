@@ -142,18 +142,19 @@ public class LoginVista extends JFrame {
                 this.dispose(); // Destruimos de memoria el Login
             }
             else if (roles.contains(2)) { // ID 2 = Docente
-                JOptionPane.showMessageDialog(this,
-                        "Estimado(a) Profesor(a) " + usuarioLogueado.getNombre() + " " + usuarioLogueado.getApellido() + ".\n\n" +
-                                "El Módulo Académico del Docente se encuentra actualmente en fase de desarrollo.\n" +
-                                "Pronto podrá gestionar asignaturas y registrar notas en este espacio.",
-                        "Portal en Construcción", JOptionPane.INFORMATION_MESSAGE);
+                // 1. Instanciamos la nueva interfaz, pasándole to-do el objeto del usuario
+                capa_Presentacion.docente_GUI.DocenteVista docenteVista = new capa_Presentacion.docente_GUI.DocenteVista(usuarioLogueado);
+
+                // 2. Mostramos la pantalla del profesor
+                docenteVista.setVisible(true);
+
+                // 3. Destruimos la pantalla de login para que no quede abierta por detrás
+                this.dispose();
             }
             else if (roles.contains(3)) { // ID 3 = Estudiante
-                JOptionPane.showMessageDialog(this,
-                        "Hola, " + usuarioLogueado.getNombre() + ".\n\n" +
-                                "El Portal Estudiantil se encuentra en mantenimiento y desarrollo de interfaces.\n" +
-                                "Pronto podrá matricular y revisar sus calificaciones.",
-                        "Portal en Construcción", JOptionPane.INFORMATION_MESSAGE);
+                capa_Presentacion.estudiante_GUI.EstudianteVista estudianteVista = new capa_Presentacion.estudiante_GUI.EstudianteVista(usuarioLogueado);
+                estudianteVista.setVisible(true);
+                this.dispose();
             }
 
         } else {

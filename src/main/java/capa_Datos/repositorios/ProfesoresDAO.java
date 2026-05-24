@@ -103,4 +103,28 @@ public class ProfesoresDAO {
             return false;
         }
     }
+
+    public Profesores buscarPorIdUsuario(int idUsuario) {
+        String sql = "SELECT * FROM profesores WHERE id_usuario = ?";
+        try (Connection cn = ConexionBD.getConexion();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            ps.setInt(1, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Profesores obj = new Profesores();
+                    obj.setIdProfesor(rs.getInt("id_profesor"));
+                    obj.setIdUsuario(rs.getInt("id_usuario"));
+                    obj.setCodigoDocente(rs.getString("codigo_docente"));
+                    obj.setEspecialidad(rs.getString("especialidad"));
+                    obj.setTituloAcademico(rs.getString("titulo_academico"));
+                    return obj;
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error en " + getClass().getSimpleName() + ".buscarPorIdUsuario: " + e.getMessage());
+        }
+        return null;
+    }
+
 }

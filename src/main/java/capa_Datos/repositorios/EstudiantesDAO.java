@@ -29,6 +29,30 @@ public class EstudiantesDAO {
         }
     }
 
+    public Estudiantes buscarPorIdUsuario(int idUsuario) {
+        String sql = "SELECT * FROM estudiantes WHERE id_usuario = ?";
+        try (Connection cn = ConexionBD.getConexion();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            ps.setInt(1, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Estudiantes obj = new Estudiantes();
+                    obj.setIdEstudiante(rs.getInt("id_estudiante"));
+                    obj.setIdUsuario(rs.getInt("id_usuario"));
+                    obj.setCodigoEstudiantil(rs.getString("codigo_estudiante"));
+                    obj.setSemestre(rs.getInt("semestre_actual"));
+                    obj.setPromedioGeneral(rs.getDouble("promedio_acumulado"));
+                    return obj;
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error en " + getClass().getSimpleName() + ".buscarPorIdUsuario: " + e.getMessage());
+        }
+        return null;
+    }
+
+
     public Estudiantes obtenerPorId(int id) {
         String sql = "SELECT * FROM estudiantes WHERE id_estudiante  = ?";
         try (Connection cn = ConexionBD.getConexion();
