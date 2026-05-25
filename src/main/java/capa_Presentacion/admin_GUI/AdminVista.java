@@ -26,7 +26,7 @@ public class AdminVista extends JFrame {
         JLabel lblLogoTitulo = new JLabel("Plataforma de Gestión Estudiantil");
         lblLogoTitulo.setFont(new Font("Segoe UI", Font.BOLD, 20));
 
-        JLabel lblInfoUsuario = new JLabel("Administrador: " + nombreAdmin + " 👤");
+        JLabel lblInfoUsuario = new JLabel("Administrador: " + nombreAdmin );
         lblInfoUsuario.setFont(new Font("Segoe UI", Font.PLAIN, 16));
 
         panelHeader.add(lblLogoTitulo, BorderLayout.WEST);

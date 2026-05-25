@@ -18,8 +18,8 @@ public class UsuarioRolesDAO {
         try (Connection cn = ConexionBD.getConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
 
-            ps.setInt(1, usuarioRoles.getIdUsuario());
-            ps.setInt(2, usuarioRoles.getIdRol());
+            ps.setInt(1, usuarioRoles.getId_Usuario());
+            ps.setInt(2, usuarioRoles.getId_Rol());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("❌ Error en " + getClass().getSimpleName() + ".insertar: " + e.getMessage());
@@ -37,8 +37,8 @@ public class UsuarioRolesDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     UsuarioRoles obj = new UsuarioRoles();
-                    obj.setIdUsuario(rs.getInt("id_usuario"));
-                    obj.setIdRol(rs.getInt("id_rol"));
+                    obj.setId_Usuario(rs.getInt("id_usuario"));
+                    obj.setId_Rol(rs.getInt("id_rol"));
                     return obj;
                 }
             }
@@ -57,8 +57,8 @@ public class UsuarioRolesDAO {
 
             while (rs.next()) {
                 UsuarioRoles obj = new UsuarioRoles();
-                obj.setIdUsuario(rs.getInt("id_usuario"));
-                obj.setIdRol(rs.getInt("id_rol"));
+                obj.setId_Usuario(rs.getInt("id_usuario"));
+                obj.setId_Rol(rs.getInt("id_rol"));
                 lista.add(obj);
             }
         } catch (SQLException e) {

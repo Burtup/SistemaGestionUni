@@ -60,8 +60,8 @@ public class AdministradorService {
         if (idRoles != null && !idRoles.isEmpty()) {
             for (int idRol : idRoles) {
                 UsuarioRoles ur = new UsuarioRoles();
-                ur.setIdUsuario(usuarioRegistrado.getIdUsuario());
-                ur.setIdRol(idRol);
+                ur.setId_Usuario(usuarioRegistrado.getIdUsuario());
+                ur.setId_Rol(idRol);
                 usuarioRolesDAO.insertar(ur);
             }
         }
@@ -88,6 +88,28 @@ public class AdministradorService {
         if (id <= 0) throw new IllegalArgumentException("El ID debe ser mayor a cero.");
         return usuariosDAO.eliminar(id);
     }
+
+    public List<Roles> obtenerRolesDeUsuario(int idUsuario) {
+        List<Roles> rolesAsignados = new ArrayList<>();
+        List<UsuarioRoles> relaciones = usuarioRolesDAO.listar();
+        List<Roles> todosRoles = rolesDAO.listar();
+
+        for (UsuarioRoles rel : relaciones) {
+            if (rel.getId_Usuario() == idUsuario) {
+                for (Roles r : todosRoles) {
+                    if (r.getId_Rol() == rel.getId_Rol()) {
+                        rolesAsignados.add(r);
+                        break;
+                    }
+                }
+            }
+        }
+        return rolesAsignados;
+    }
+
+
+
+
     // </editor-fold>
 
     // =========================================================================
@@ -109,8 +131,8 @@ public class AdministradorService {
 
     public boolean asignarRolAUsuario(int idUsuario, int idRol) {
         UsuarioRoles ur = new UsuarioRoles();
-        ur.setIdUsuario(idUsuario);
-        ur.setIdRol(idRol);
+        ur.setId_Usuario(idUsuario);
+        ur.setId_Rol(idRol);
         return usuarioRolesDAO.insertar(ur);
     }
 
@@ -209,6 +231,26 @@ public class AdministradorService {
         estudiante.setIdUsuario(usuarioRegistrado.getIdUsuario());
         return estudiantesDAO.insertar(estudiante);
     }
+
+    // TODO: Revisar logica de esta funcion
+    public List<Materias> obtenerMateriasCursadasPorEstudiante(int idEstudiante) {
+        List<Materias> cursando = new ArrayList<>();
+        List<Matriculas> todasMatriculas = matriculasDAO.listar();
+        List<Materias> todasMaterias = materiasDAO.listar();
+
+        for (Matriculas mat : todasMatriculas) {
+            if (mat.getIdEstudiante() == idEstudiante && "ACTIVA".equalsIgnoreCase(mat.getEstado())) {
+                for (Materias m : todasMaterias) {
+                    if (m.getIdMateria() == mat.getIdMateria()) {
+                        cursando.add(m);
+                        break;
+                    }
+                }
+            }
+        }
+        return cursando;
+    }
+
     // </editor-fold>
 
     // =========================================================================
@@ -255,6 +297,39 @@ public class AdministradorService {
         if (pm == null) return false;
         return profesorMateriaDAO.insertar(pm);
     }
+
+    public List<Materias> obtenerPrerrequisitosDeMateria(int idMateria) {
+        List<Materias> requisitos = new ArrayList<>();
+        List<MateriaPrerrequisito> relaciones = materiaPrerrequisitoDAO.listar();
+        List<Materias> todasMaterias = materiasDAO.listar();
+
+        for (MateriaPrerrequisito mp : relaciones) {
+            if (mp.getIdMateria() == idMateria) {
+                for (Materias m : todasMaterias) {
+                    if (m.getIdMateria() == mp.getIdPrerrequisito()) {
+                        requisitos.add(m);
+                        break;
+                    }
+                }
+            }
+        }
+        return requisitos;
+    }
+
+    public List<Materias> buscarMateriasPorFiltro(String criterio) {
+        List<Materias> filtradas = new ArrayList<>();
+        List<Materias> todas = materiasDAO.listar();
+        String busqueda = criterio.toLowerCase().trim();
+
+        for (Materias m : todas) {
+            if (m.getCodigo().toLowerCase().contains(busqueda) ||
+                    m.getNombre().toLowerCase().contains(busqueda)) {
+                filtradas.add(m);
+            }
+        }
+        return filtradas;
+    }
+
     // </editor-fold>
 
     // =========================================================================
@@ -285,6 +360,43 @@ public class AdministradorService {
     public boolean eliminarMatriculaCompleta(int idMatricula) {
         return matriculasDAO.eliminar(idMatricula);
     }
+
+    public List<Estudiantes> obtenerEstudiantesInscritosEnMateria(int idMateria) {
+        List<Estudiantes> inscritos = new ArrayList<>();
+        List<Matriculas> todasMatriculas = matriculasDAO.listar();
+        List<Estudiantes> todosEstudiantes = estudiantesDAO.listar();
+
+        for (Matriculas m : todasMatriculas) {
+            if (m.getIdMateria() == idMateria && "ACTIVA".equalsIgnoreCase(m.getEstado())) {
+                for (Estudiantes e : todosEstudiantes) {
+                    if (e.getIdEstudiante() == m.getIdEstudiante()) {
+                        inscritos.add(e);
+                        break;
+                    }
+                }
+            }
+        }
+        return inscritos;
+    }
+
+    public List<Profesores> obtenerProfesoresDeMateria(int idMateria) {
+        List<Profesores> asignados = new ArrayList<>();
+        List<ProfesorMateria> relaciones = profesorMateriaDAO.listar();
+        List<Profesores> todosProfesores = profesoresDAO.listar();
+
+        for (ProfesorMateria pm : relaciones) {
+            if (pm.getIdMateria() == idMateria) {
+                for (Profesores p : todosProfesores) {
+                    if (p.getIdProfesor() == pm.getIdProfesor()) {
+                        asignados.add(p);
+                        break;
+                    }
+                }
+            }
+        }
+        return asignados;
+    }
+
     // </editor-fold>
 
     // =========================================================================

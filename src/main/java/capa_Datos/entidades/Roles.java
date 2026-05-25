@@ -3,16 +3,16 @@ package capa_Datos.entidades;
 
 public class Roles {
 
-  private int idRol;
+  private int id_Rol;
   private String nombreRol;
 
 
-  public int getIdRol() {
-    return idRol;
+  public int getId_Rol() {
+    return id_Rol;
   }
 
-  public void setIdRol(int idRol) {
-    this.idRol = idRol;
+  public void setId_Rol(int id_Rol) {
+    this.id_Rol = id_Rol;
   }
 
 

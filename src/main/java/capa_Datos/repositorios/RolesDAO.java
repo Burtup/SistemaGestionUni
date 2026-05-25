@@ -36,7 +36,7 @@ public class RolesDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     Roles obj = new Roles();
-                    obj.setIdRol(rs.getInt("idRol"));
+                    obj.setId_Rol(rs.getInt("id_Rol"));
                     obj.setNombreRol(rs.getString("nombre_rol"));
                     return obj;
                 }
@@ -56,7 +56,7 @@ public class RolesDAO {
     
             while (rs.next()) {
                 Roles obj = new Roles();
-                obj.setIdRol(rs.getInt("idRol"));
+                obj.setId_Rol(rs.getInt("id_Rol"));
                 obj.setNombreRol(rs.getString("nombre_rol"));
                 lista.add(obj);
             }

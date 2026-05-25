@@ -3,25 +3,25 @@ package capa_Datos.entidades;
 
 public class UsuarioRoles {
 
-  private int idUsuario;
-  private int idRol;
+  private int id_Usuario;
+  private int id_Rol;
 
 
-  public int getIdUsuario() {
-    return idUsuario;
+  public int getId_Usuario() {
+    return id_Usuario;
   }
 
-  public void setIdUsuario(int idUsuario) {
-    this.idUsuario = idUsuario;
+  public void setId_Usuario(int id_Usuario) {
+    this.id_Usuario = id_Usuario;
   }
 
 
-  public int getIdRol() {
-    return idRol;
+  public int getId_Rol() {
+    return id_Rol;
   }
 
-  public void setIdRol(int idRol) {
-    this.idRol = idRol;
+  public void setId_Rol(int id_Rol) {
+    this.id_Rol = id_Rol;
   }
 
 }
