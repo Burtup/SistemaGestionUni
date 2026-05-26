@@ -8,8 +8,8 @@ public class ConexionBD {
 
     // Parámetros de configuración
     private static final String URL = "jdbc:mysql://localhost:3306/gestion_estudiantil?serverTimezone=UTC";
-    private static final String USER = "appUniversidad";
-    private static final String PASSWORD = "1234";
+    private static final String USER = "root";
+    private static final String PASSWORD = "Combates321529combat321529!";
 
     private static Connection conexion = null;
 

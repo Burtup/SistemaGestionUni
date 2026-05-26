@@ -169,4 +169,4 @@ public class LoginVista extends JFrame {
         // Ejecutar de forma segura en el hilo de despacho de eventos de Swing
         SwingUtilities.invokeLater(() -> new LoginVista());
     }
-}
+}      
