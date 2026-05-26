@@ -74,6 +74,17 @@ public class DocenteService {
         return evaluacionesDAO.insertar(nuevaEvaluacion);
     }
 
+    public int crearEvaluacionParaPruebas(Evaluaciones nuevaEvaluacion) {
+        if (nuevaEvaluacion == null || nuevaEvaluacion.getNombre() == null || nuevaEvaluacion.getNombre().trim().isEmpty()) {
+            return -1;
+        }
+        if (nuevaEvaluacion.getPorcentaje() <= 0.0 || nuevaEvaluacion.getPorcentaje() > 100.0) {
+            return -1;
+        }
+
+        return evaluacionesDAO.insertarYRetornarId(nuevaEvaluacion);
+    }
+
     public List<Evaluaciones> listarEvaluacionesPorCurso(int idMateria) {
         List<Evaluaciones> evaluacionesDelCurso = new ArrayList<>();
         // Filtramos en memoria (o idealmente con un mét-odo SQL en el DAO)

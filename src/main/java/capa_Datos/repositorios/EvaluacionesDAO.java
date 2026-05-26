@@ -30,6 +30,29 @@ public class EvaluacionesDAO {
             return false;
         }
     }
+
+    public int insertarYRetornarId(Evaluaciones evaluaciones) {
+        String sql = "INSERT INTO evaluaciones (id_materia, id_profesor, nombre, porcentaje, fecha) VALUES (?, ?, ?, ?, ?)";
+        try (Connection cn = ConexionBD.getConexion();
+             PreparedStatement ps = cn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setInt(1, evaluaciones.getIdMateria());
+            ps.setInt(2, evaluaciones.getIdProfesor());
+            ps.setString(3, evaluaciones.getNombre());
+            ps.setDouble(4, evaluaciones.getPorcentaje());
+            ps.setDate(5, evaluaciones.getFecha());
+
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas > 0) {
+                try (ResultSet rs = ps.getGeneratedKeys()) {
+                    if (rs.next()) return rs.getInt(1);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("❌ Error en " + getClass().getSimpleName() + ".insertarYRetornarId: " + e.getMessage());
+        }
+        return -1;
+    }
     
     public Evaluaciones obtenerPorId(int id) {
         String sql = "SELECT * FROM evaluaciones WHERE id_evaluacion = ?";
